@@ -1,5 +1,6 @@
 package com.junseok.ridi_clone.application.purchase.strategy;
 
+import com.junseok.ridi_clone.domain.content.Volume;
 import com.junseok.ridi_clone.domain.purchase.Ownership;
 import com.junseok.ridi_clone.domain.purchase.SingleContent;
 import com.junseok.ridi_clone.domain.purchase.dto.PurchaseTargetType;
@@ -42,16 +43,18 @@ public class SingleContentOwnershipStrategy
       .findById(userId)
       .orElseThrow(() -> new RuntimeException("User not found"));
 
-    singleContent
-      .getVolumes()
-      .forEach(volume -> {
-        Ownership ownership = Ownership.from(
-          user,
-          volume,
-          purchaseType,
-          rentalPeriod
-        );
-        ownershipRepository.save(ownership);
-      });
+    for (Volume volume : singleContent.getVolumes()) {
+      if (ownershipRepository.findByUserAndVolume(user, volume).isPresent()) {
+        continue;
+      }
+
+      Ownership ownership = Ownership.from(
+        user,
+        volume,
+        purchaseType,
+        rentalPeriod
+      );
+      ownershipRepository.save(ownership);
+    }
   }
 }

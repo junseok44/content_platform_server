@@ -44,6 +44,14 @@ public class BundleContentOwnershipStrategy
     bundleContentVolumeRepository
       .findByBundleContentId(targetId)
       .forEach(bundleContentVolume -> {
+        if (
+          ownershipRepository
+            .findByUserAndVolume(user, bundleContentVolume.getVolume())
+            .isPresent()
+        ) {
+          return;
+        }
+
         Ownership ownership = Ownership.from(
           user,
           bundleContentVolume.getVolume(),
