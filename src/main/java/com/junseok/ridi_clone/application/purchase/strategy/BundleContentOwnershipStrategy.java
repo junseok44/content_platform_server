@@ -6,7 +6,7 @@ import com.junseok.ridi_clone.domain.purchase.dto.PurchaseType;
 import com.junseok.ridi_clone.domain.user.User;
 import com.junseok.ridi_clone.infrastructure.persistence.content.BundleContentRepository;
 import com.junseok.ridi_clone.infrastructure.persistence.content.BundleContentVolumeRepository;
-import com.junseok.ridi_clone.infrastructure.persistence.content.OnwershipRepository;
+import com.junseok.ridi_clone.infrastructure.persistence.content.OwnershipRepository;
 import com.junseok.ridi_clone.infrastructure.persistence.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 public class BundleContentOwnershipStrategy
   implements PurchaseOwnershipStrategy {
 
-  private final OnwershipRepository onwershipRepository;
+  private final OwnershipRepository ownershipRepository;
   private final UserRepository userRepository;
   private final BundleContentRepository bundleContentRepository;
   private final BundleContentVolumeRepository bundleContentVolumeRepository;
@@ -51,7 +51,7 @@ public class BundleContentOwnershipStrategy
           rentalPeriod
         );
 
-        onwershipRepository.save(ownership);
+        ownershipRepository.save(ownership);
       });
   }
 }

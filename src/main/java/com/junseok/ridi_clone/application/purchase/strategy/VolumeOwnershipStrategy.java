@@ -5,7 +5,7 @@ import com.junseok.ridi_clone.domain.purchase.Ownership;
 import com.junseok.ridi_clone.domain.purchase.dto.PurchaseTargetType;
 import com.junseok.ridi_clone.domain.purchase.dto.PurchaseType;
 import com.junseok.ridi_clone.domain.user.User;
-import com.junseok.ridi_clone.infrastructure.persistence.content.OnwershipRepository;
+import com.junseok.ridi_clone.infrastructure.persistence.content.OwnershipRepository;
 import com.junseok.ridi_clone.infrastructure.persistence.content.VolumeRepository;
 import com.junseok.ridi_clone.infrastructure.persistence.user.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 public class VolumeOwnershipStrategy implements PurchaseOwnershipStrategy {
 
   private final VolumeRepository volumeRepository;
-  private final OnwershipRepository onwershipRepository;
+  private final OwnershipRepository ownershipRepository;
   private final UserRepository userRepository;
 
   @Override
@@ -47,6 +47,6 @@ public class VolumeOwnershipStrategy implements PurchaseOwnershipStrategy {
       rentalPeriod
     );
 
-    onwershipRepository.save(ownership);
+    ownershipRepository.save(ownership);
   }
 }

@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface OnwershipRepository extends JpaRepository<Ownership, Long> {
+public interface OwnershipRepository extends JpaRepository<Ownership, Long> {
   @Query(
     "SELECT o FROM Ownership o WHERE o.user.id = :userId AND o.volume.id = :volumeId"
   )

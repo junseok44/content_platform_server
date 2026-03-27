@@ -5,7 +5,7 @@ import com.junseok.ridi_clone.domain.purchase.SingleContent;
 import com.junseok.ridi_clone.domain.purchase.dto.PurchaseTargetType;
 import com.junseok.ridi_clone.domain.purchase.dto.PurchaseType;
 import com.junseok.ridi_clone.domain.user.User;
-import com.junseok.ridi_clone.infrastructure.persistence.content.OnwershipRepository;
+import com.junseok.ridi_clone.infrastructure.persistence.content.OwnershipRepository;
 import com.junseok.ridi_clone.infrastructure.persistence.content.SingleContentRepository;
 import com.junseok.ridi_clone.infrastructure.persistence.user.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +18,7 @@ public class SingleContentOwnershipStrategy
   implements PurchaseOwnershipStrategy {
 
   private final SingleContentRepository singleContentRepository;
-  private final OnwershipRepository onwershipRepository;
+  private final OwnershipRepository ownershipRepository;
   private final UserRepository userRepository;
 
   @Override
@@ -51,7 +51,7 @@ public class SingleContentOwnershipStrategy
           purchaseType,
           rentalPeriod
         );
-        onwershipRepository.save(ownership);
+        ownershipRepository.save(ownership);
       });
   }
 }
