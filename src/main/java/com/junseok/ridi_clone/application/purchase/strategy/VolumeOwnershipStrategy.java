@@ -40,6 +40,11 @@ public class VolumeOwnershipStrategy implements PurchaseOwnershipStrategy {
       .findById(userId)
       .orElseThrow(() -> new RuntimeException("User not found"));
 
+    if (ownershipRepository.findByUserAndVolume(user, volume).isPresent()) {
+      // 이미 소유권이 존재하면 재시도에 대비해 중복 생성하지 않는다.
+      return;
+    }
+
     Ownership ownership = Ownership.from(
       user,
       volume,
